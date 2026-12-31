@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Weekly AI Newsletter</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Arial, sans-serif;
+            background: #f4f6f9;
+            color: #334155;
+            margin: 0;
+            line-height: 1.6;
+            font-size: 14px
+        }
+
+        .container {
+            max-width: 680px;
+            margin: 30px auto;
+            background: #fff;
+            border: 1px solid #e1e8ed;
+            border-radius: 12px;
+            overflow: hidden
+        }
+
+        .header {
+            background: linear-gradient(135deg, #0f172a, #1e293b);
+            text-align: center;
+            padding: 36px 30px;
+            color: #94a3b8
+        }
+
+        .header h1 {
+            color: #38bdf8;
+            margin: 0 0 8px;
+            font-size: 28px
+        }
+
+        .section {
+            padding: 28px 30px 10px;
+            border-bottom: 1px solid #e2e8f0
+        }
+
+        .badge {
+            background: #e0f2fe;
+            color: #0369a1;
+            font-size: 12px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 4px
+        }
+
+        h2 {
+            color: #0f172a;
+            font-size: 20px;
+            margin: 14px 0
+        }
+
+        .card {
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-left: 4px solid #0284c7;
+            border-radius: 6px;
+            padding: 16px;
+            margin-bottom: 14px
+        }
+
+        .card h3 {
+            margin: 0 0 6px;
+            font-size: 16px;
+            color: #0f172a
+        }
+
+        .red {
+            border-left-color: #ef4444
+        }
+
+        .green {
+            border-left-color: #10b981
+        }
+
+        .amber {
+            border-left-color: #f59e0b
+        }
+
+        .btn {
+            display: inline-block;
+            background: #0284c7;
+            color: #fff;
+            text-decoration: none;
+            font-weight: 600;
+            padding: 6px 14px;
+            border-radius: 4px
+        }
+
+        .green .btn {
+            background: #047857
+        }
+
+        .amber .btn {
+            background: #b45309
+        }
+
+        li {
+            margin-bottom: 10px
+        }
+
+        pre {
+            background: #1e293b;
+            color: #f8fafc;
+            padding: 14px;
+            border-radius: 6px;
+            overflow-x: auto
+        }
+
+        .footer {
+            background: #f1f5f9;
+            text-align: center;
+            padding: 24px
+        }
+    </style>
+</head>
+
+<body>
+    {% macro head(number, title) %}<span class="badge">Section {{ number }}</span>
+    <h2>{{ title }}</h2>{% endmacro %}
+    {% macro cards(items, color, button) %}
+    {% for i in items %}<div class="card {{ color }}">
+        <h3>{{ i.title }}</h3>
+        <p>{{ i.summary }}</p><a class="btn" href="{{ i.link }}">{{ button }}</a>
+    </div>
+    {% else %}<p>Nothing added this week.</p>{% endfor %}
+    {% endmacro %}
+    <div class="container">
+        <div class="header">
+            <h1>Weekly AI Newsletter</h1>
+            <p>{{ today }}</p>
+        </div>
+
+        <div class="section">{{ head(1, "Welcome") }}<p>{{ n.introduction }}</p>
+        </div>
+
+        <div class="section">{{ head(2, "Big story of the week") }}
+            <div class="card red">
+                <h3>{{ n.big_story.headline }}</h3>
+                <p>{{ n.big_story.summary }}</p>
+                <p><b>Why it matters:</b> {{ n.big_story.why_it_matters }}</p>
+                <a class="btn" href="{{ links[n.big_story.id] }}">Read the story</a>
+            </div>
+        </div>
+
+        <div class="section">{{ head(3, "Quick updates") }}<ul>
+                {% for s in n.quick_updates %}<li><b>{{ s.headline }}:</b> {{ s.summary }} <a
+                        href="{{ links[s.id] }}">Source</a></li>{% endfor %}
+            </ul>
+        </div>
+
+        <div class="section">{{ head(4, "Top research papers") }}{{ cards(papers, "", "Download PDF") }}</div>
+        <div class="section">{{ head(5, "Top GitHub repositories") }}{{ cards(repos, "green", "View repository") }}
+        </div>
+
+        <div class="section">{{ head(6, "Learning corner") }}<h3>{{ n.learning_title }}</h3>
+            <p>{{ n.learning_text }}</p>
+            <pre>{{ n.learning_code }}</pre>
+        </div>
+
+        {% if products %}<div class="section">{{ head(7, "Top AI products") }}{{ cards(products, "amber", "View
+            product") }}</div>{% endif %}
+        {% if tweets %}<div class="section">{{ head(8, "Top posts on X") }}{{ cards(tweets, "", "View post") }}</div>{%
+        endif %}
+        <div class="section">{{ head(9, "Closing notes") }}<p>{{ n.closing_note }}</p>
+        </div>
+
+        <div class="footer">Made with an MCP news server and AI. Check sources before relying on a summary.</div>
+    </div>
+</body>
+
+</html>ss

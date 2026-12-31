@@ -1,0 +1,11 @@
+# Python virtual environment
+venv/
+
+# Environment variables / API keys
+.env
+
+# SQLite database
+news.db
+
+# Python cache
+__pycache__/

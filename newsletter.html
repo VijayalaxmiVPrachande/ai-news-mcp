@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Weekly AI Newsletter</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Arial, sans-serif;
+            background: #f4f6f9;
+            color: #334155;
+            margin: 0;
+            line-height: 1.6;
+            font-size: 14px
+        }
+
+        .container {
+            max-width: 680px;
+            margin: 30px auto;
+            background: #fff;
+            border: 1px solid #e1e8ed;
+            border-radius: 12px;
+            overflow: hidden
+        }
+
+        .header {
+            background: linear-gradient(135deg, #0f172a, #1e293b);
+            text-align: center;
+            padding: 36px 30px;
+            color: #94a3b8
+        }
+
+        .header h1 {
+            color: #38bdf8;
+            margin: 0 0 8px;
+            font-size: 28px
+        }
+
+        .section {
+            padding: 28px 30px 10px;
+            border-bottom: 1px solid #e2e8f0
+        }
+
+        .badge {
+            background: #e0f2fe;
+            color: #0369a1;
+            font-size: 12px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 4px
+        }
+
+        h2 {
+            color: #0f172a;
+            font-size: 20px;
+            margin: 14px 0
+        }
+
+        .card {
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-left: 4px solid #0284c7;
+            border-radius: 6px;
+            padding: 16px;
+            margin-bottom: 14px
+        }
+
+        .card h3 {
+            margin: 0 0 6px;
+            font-size: 16px;
+            color: #0f172a
+        }
+
+        .red {
+            border-left-color: #ef4444
+        }
+
+        .green {
+            border-left-color: #10b981
+        }
+
+        .amber {
+            border-left-color: #f59e0b
+        }
+
+        .btn {
+            display: inline-block;
+            background: #0284c7;
+            color: #fff;
+            text-decoration: none;
+            font-weight: 600;
+            padding: 6px 14px;
+            border-radius: 4px
+        }
+
+        .green .btn {
+            background: #047857
+        }
+
+        .amber .btn {
+            background: #b45309
+        }
+
+        li {
+            margin-bottom: 10px
+        }
+
+        pre {
+            background: #1e293b;
+            color: #f8fafc;
+            padding: 14px;
+            border-radius: 6px;
+            overflow-x: auto
+        }
+
+        .footer {
+            background: #f1f5f9;
+            text-align: center;
+            padding: 24px
+        }
+    </style>
+</head>
+
+<body>
+    
+    
+    <div class="container">
+        <div class="header">
+            <h1>Weekly AI Newsletter</h1>
+            <p>31 December 2026</p>
+        </div>
+
+        <div class="section"><span class="badge">Section 1</span>
+    <h2>Welcome</h2><p>Welcome to this week&#39;s newsletter for students building RAG pipelines and AI agents! Today we cover real-world logistics agents, shared prompt repositories, agent safety oversight, and multi-agent interactions.</p>
+        </div>
+
+        <div class="section"><span class="badge">Section 2</span>
+    <h2>Big story of the week</h2>
+            <div class="card red">
+                <h3>Senpex Builds Self-Serve Logistics Agent on Amazon Bedrock AgentCore</h3>
+                <p>Senpex, a last-mile delivery platform operating in the US and Canada, built a self-serve logistics agent using Amazon Bedrock AgentCore. Dispatchers can now query live operational data using plain language in under 60 seconds and auto-generate driver performance reports.</p>
+                <p><b>Why it matters:</b> Try building a simple database tool in Python that lets an LLM run SQL queries over a local SQLite table to answer plain text questions.</p>
+                <a class="btn" href="https://aws.amazon.com/blogs/machine-learning/how-senpex-built-a-logistics-mcp-server-on-amazon-bedrock-agentcore/">Read the story</a>
+            </div>
+        </div>
+
+        <div class="section"><span class="badge">Section 3</span>
+    <h2>Quick updates</h2><ul>
+                <li><b>AWS Introduces Architecture for an AI Reuse Layer:</b> AWS published details on a Reuse Layer architecture, a governed catalog that stores and surfaces validated prompts, pipelines, and reviews so both human engineers and AI agents can find and reuse them. <a
+                        href="https://aws.amazon.com/blogs/machine-learning/reuse-layer-what-compounds-when-ai-engineers-leave-the-room/">Source</a></li><li><b>Google DeepMind Tests Security Oversight for Agents:</b> Google DeepMind shared an early assessment of a built-in security oversight agent designed to bring real-time security monitoring to AI agents. <a
+                        href="https://deepmind.google/blog/bringing-real-time-security-oversight-to-ai-agents/">Source</a></li><li><b>OpenAI Studies Behaviors in Teams of AI Agents:</b> OpenAI investigated unexpected creative and social behaviors that arise in multi-agent teams, exploring what these dynamics mean for AI alignment and control. <a
+                        href="https://openai.com/index/surprising-agent-behavior-in-eim1">Source</a></li><li><b>OpenAI Measures Human Oversight of Research Agents:</b> OpenAI is measuring human oversight in AI research by tracking decisions made by Codex while designing experiments and seeing how often researchers notice those choices. <a
+                        href="https://openai.com/index/human-oversight-of-ai-research">Source</a></li>
+            </ul>
+        </div>
+
+        <div class="section"><span class="badge">Section 4</span>
+    <h2>Top research papers</h2>
+    <div class="card ">
+        <h3>Two Failure Modes, Two Judges: Breaking the Plausibility Catch-22 in Context-Aware Decoding</h3>
+        <p>Context-aware decoding (CAD) steers language models toward contradicting passages by subtracting context-free logits, yet breaks down under strong parametric priors. When a large model is prior-locked onto memorized knowledge, its own probability can...</p><a class="btn" href="https://arxiv.org/pdf/2612.48742v1">Download PDF</a>
+    </div>
+    <div class="card ">
+        <h3>Detecting and Mitigating Confabulation in Long-Form Biomedical Summaries</h3>
+        <p>LLMs paired with retrieval-augmented generation are increasingly deployed to synthesize biomedical literature for drug development and clinical decision support. However, models tend to produce unfaithful statements that are hard to detect. A questio...</p><a class="btn" href="https://arxiv.org/pdf/2612.48158v1">Download PDF</a>
+    </div>
+    <div class="card ">
+        <h3>Benchmarking and Improving GraphRAG Methods Under Polysemous Scenarios</h3>
+        <p>Graph Retrieval-Augmented Generation (GraphRAG) has shown advantages in complex question answering tasks such as multihop reasoning, since it can organize external knowledge into knowledge graphs constructed by large language models. However, to pres...</p><a class="btn" href="https://arxiv.org/pdf/2612.48147v1">Download PDF</a>
+    </div>
+    
+    </div>
+        <div class="section"><span class="badge">Section 5</span>
+    <h2>Top GitHub repositories</h2>
+    <div class="card green">
+        <h3>thom-heinrich/piratecontextprotocol</h3>
+        <p>New Release: Freebotter - give your free Chatbot features other pay for: Terminal, Screenshare, inf. Uploads, Memory and much more. Based on PCP: A link is all you need to connect your LLM to anything you control. That&#39;s the premise behind PCP (Pirate Context Protocol). Created by Thom Heinrich.</p><a class="btn" href="https://github.com/thom-heinrich/piratecontextprotocol">View repository</a>
+    </div>
+    <div class="card green">
+        <h3>Sudhendra/pretrain-index</h3>
+        <p>Markdown-first pre-training knowledge base &amp; lite-graph: 354 specs, 1,450 edges, 24 frontier lab fleets, 1,104 live-verified sources, REST/Scalar API &amp; MCP</p><a class="btn" href="https://github.com/Sudhendra/pretrain-index">View repository</a>
+    </div>
+    <div class="card green">
+        <h3>erfanzar/inferrax</h3>
+        <p>Independent Rust + Metal 4.1 LLM inference and serving engine for Apple Silicon — runs 95B MoE models in ~23 GiB RAM</p><a class="btn" href="https://github.com/erfanzar/inferrax">View repository</a>
+    </div>
+    
+    
+        </div>
+
+        <div class="section"><span class="badge">Section 6</span>
+    <h2>Learning corner</h2><h3>Understanding Agent Tool Calling</h3>
+            <p>AI agents use tools to fetch real-time information or run code outside of their model weights. In RAG and agent frameworks, a tool is usually a Python function accompanied by a description. When an LLM decides it needs extra data, it returns a structured call specifying the function name and arguments. Your program executes the Python function and feeds the resulting string back into the prompt context so the LLM can craft a final response.</p>
+            <pre>def get_user_data(user_id):\n    return f&#34;User {user_id}: Active Subscription&#34;\n\ntools = {&#34;get_user_data&#34;: get_user_data}\n# Agent returns a request to call a tool\nrequested_action = {&#34;name&#34;: &#34;get_user_data&#34;, &#34;args&#34;: {&#34;user_id&#34;: 42}}\nresult = tools[requested_action[&#34;name&#34;]](**requested_action[&#34;args&#34;])\nprint(result)</pre>
+        </div>
+
+        <div class="section"><span class="badge">Section 7</span>
+    <h2>Top AI products</h2>
+    <div class="card amber">
+        <h3>Claude Saved Logins</h3>
+        <p>Let Claude sign in to websites and keep working for you</p><a class="btn" href="https://www.producthunt.com/products/claude?utm_campaign=producthunt-api&amp;utm_medium=api-v2&amp;utm_source=Application%3A+ai-news-mcp+%28ID%3A+336351%29">View
+            product</a>
+    </div>
+    <div class="card amber">
+        <h3>Google Flow Agent</h3>
+        <p>Make a 60-second video with voice and music in one chat</p><a class="btn" href="https://www.producthunt.com/products/google-flow?utm_campaign=producthunt-api&amp;utm_medium=api-v2&amp;utm_source=Application%3A+ai-news-mcp+%28ID%3A+336351%29">View
+            product</a>
+    </div>
+    <div class="card amber">
+        <h3>AI Engineering from Scratch</h3>
+        <p>From neural nets to production AI in 542 free lessons</p><a class="btn" href="https://www.producthunt.com/products/ai-engineering-from-scratch?utm_campaign=producthunt-api&amp;utm_medium=api-v2&amp;utm_source=Application%3A+ai-news-mcp+%28ID%3A+336351%29">View
+            product</a>
+    </div>
+    
+    </div>
+        
+        <div class="section"><span class="badge">Section 9</span>
+    <h2>Closing notes</h2><p>This week showed how AI agents are moving into practical deployment using live databases, tool calls, and security layers. Next week, keep an eye on multi-agent safety guardrails and real-time monitoring tools.</p>
+        </div>
+
+        <div class="footer">Made with an MCP news server and AI. Check sources before relying on a summary.</div>
+    </div>
+</body>
+
+</html>ss
