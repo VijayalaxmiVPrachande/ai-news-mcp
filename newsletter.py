@@ -63,14 +63,24 @@ links = [row[3] for row in rows]
 news = "\n".join(f"[{i}] {title} ({source}): {summary or ''}"
                  for i, (title, source, summary, _) in enumerate(rows))
 
-prompt = f"""Write a weekly AI newsletter for students learning RAG and agents.
-Use simple English. Choose 1 big story and 3 to 5 different quick updates.
-For news, use only the facts below. id is the number in brackets.
-In why_it_matters, give one concrete thing a student can try.
-For the learning corner, teach one concept in about 100 words with a short
-Python example. You may use general knowledge for this part only.
-In closing_note, sum up the week and suggest a topic to watch next.
+prompt = f"""Write a weekly AI newsletter for tech people: IT and engineering
+students, graduates, developers and others who want to grow their AI knowledge.
+Write mainly for them. Use clear, simple English and explain each technical
+term in a few words, so a non-IT reader can also follow the main idea.
 
+Cover the whole world of AI: new models and tools, products, companies,
+research, chips and hardware, robotics, safety, laws, jobs and real-world uses.
+Do not focus on one topic such as RAG, MCP or machine learning.
+Choose the biggest story and 5 to 8 quick updates on different areas.
+Do not repeat a story.
+For news, use only the facts below. id is the number in brackets.
+In why_it_matters, say what a tech person should learn, try or watch.
+In the learning corner, explain one AI concept from this week's news with a
+simple example, using general knowledge. Add a short Python example in
+learning_code only if it helps, otherwise leave it empty.
+In closing_note, sum up the week and name a topic to watch.
+Start the introduction with "Welcome to this week's AI newsletter for tech
+readers!" Do not call the readers students.
 {news}"""
 
 client = genai.Client(api_key=os.environ["GEMINI_API_KEY"])
